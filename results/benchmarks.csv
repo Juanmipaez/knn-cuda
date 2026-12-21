@@ -1,0 +1,5 @@
+implementation,variant,dataset,k,n_ref,n_query,config,h2d_ms,kernel_ms,d2h_ms,total_ms,accuracy,mismatches,gpu,cpu,date
+cpu,ref,20k_20k_s77,3,20000,20000,1 thread,,,,4314.587,0.796600,,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:11:49
+cpu,ref,20k_20k_s77,15,20000,20000,1 thread,,,,4365.208,0.766700,,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:12:07
+cpu,ref,20k_20k_s77,30,20000,20000,1 thread,,,,4432.088,0.741000,,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:12:26
+cpu,ref,20k_20k_s77,60,20000,20000,1 thread,,,,4957.525,0.712100,,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:12:46

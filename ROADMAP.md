@@ -26,9 +26,9 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 **Done when:** sizes are verified by the script, and the 20k/20k split reproduces the course split (same seed and sampling).
 
 ## M2 — Sequential C reference
-- [ ] `src/io.c` + `common.h`: load a split from `data/<name>/`.
-- [ ] `src/knn_cpu.c`: insertion-based top-k, majority vote, tie rule. CLI: `--data`, `--k`, `--reps`, `--out-labels`.
-- [ ] Prints time and accuracy, and appends a CSV row to `results/`.
+- [x] `src/io.c` + `common.h`: load a split from `data/<name>/`.
+- [x] `src/knn_cpu.c`: insertion-based top-k, majority vote, tie rule. CLI: `--data`, `--k`, `--reps`, `--out-labels`.
+- [x] Prints time and accuracy, and appends a CSV row to `results/`.
 
 **Done when:** accuracy is printed for k = 3, 15, 30, 60 and the labels are saved for later comparison.
 

@@ -75,5 +75,7 @@ notebooks/  original course notebook (reference only)
 
 ## Commands (keep this section up to date as they are created)
 - `make` / `make ARCH=sm_75` / `make test` / `make clean`
+- `build/knn_cpu --data data/20k_20k_s77 --k 3 --reps 3 --out-labels results/labels/cpu_20k_20k_s77_k3.bin`
+  (appends a row to `results/benchmarks.csv`; `--no-csv` to skip, `--results PATH` to redirect)
 - `.venv/bin/python scripts/download_data.py` (once) then `.venv/bin/python scripts/prepare_data.py [--full]`
 - `python bench/run_benchmarks.py --help`
