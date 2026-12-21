@@ -52,8 +52,8 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 **Done when:** GPU speedups are reported against both 1 thread and the best OpenMP time.
 
 ## M6 — Benchmark harness and plots
-- [ ] `bench/run_benchmarks.py`: runs the sweep (implementations × k × configs), with resume support, writes `results/*.csv`.
-- [ ] `bench/plot.py`: time vs k, speedup bars, thread scaling, launch-config heatmap → `docs/img/*.png`.
+- [x] `bench/run_benchmarks.py`: runs the sweep (implementations × k × configs), with resume support, writes `results/*.csv`.
+- [x] `bench/plot.py`: time vs k, speedup bars, thread scaling, launch-config heatmap → `docs/img/*.png`.
 
 ## M7 — CUDA v1: shared-memory tiling
 - [ ] Reference points loaded cooperatively into shared memory in tiles; each thread still owns a query.
