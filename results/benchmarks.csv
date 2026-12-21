@@ -7,3 +7,37 @@ cuda,v0,20k_20k_s77,3,20000,20000,160x128,1.038,138.411,0.031,139.705,0.796600,0
 cuda,v0,20k_20k_s77,15,20000,20000,160x128,1.139,159.380,0.033,160.580,0.766700,0,NVIDIA GeForce RTX 5070 Laptop GPU,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:17:56
 cuda,v0,20k_20k_s77,30,20000,20000,160x128,1.167,144.214,0.030,145.408,0.741000,0,NVIDIA GeForce RTX 5070 Laptop GPU,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:17:57
 cuda,v0,20k_20k_s77,60,20000,20000,160x128,1.158,157.213,0.032,158.411,0.712100,0,NVIDIA GeForce RTX 5070 Laptop GPU,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:17:58
+omp,ref,20k_20k_s77,3,20000,20000,1 threads dynamic:16,,,,4320.739,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:01
+omp,ref,20k_20k_s77,3,20000,20000,2 threads dynamic:16,,,,2328.711,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:10
+omp,ref,20k_20k_s77,3,20000,20000,3 threads dynamic:16,,,,1625.216,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:17
+omp,ref,20k_20k_s77,3,20000,20000,4 threads dynamic:16,,,,1285.520,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:22
+omp,ref,20k_20k_s77,3,20000,20000,5 threads dynamic:16,,,,1021.375,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:26
+omp,ref,20k_20k_s77,3,20000,20000,6 threads dynamic:16,,,,827.398,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:30
+omp,ref,20k_20k_s77,3,20000,20000,7 threads dynamic:16,,,,726.303,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:33
+omp,ref,20k_20k_s77,3,20000,20000,8 threads dynamic:16,,,,643.208,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:35
+omp,ref,20k_20k_s77,3,20000,20000,9 threads dynamic:16,,,,604.817,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:38
+omp,ref,20k_20k_s77,3,20000,20000,10 threads dynamic:16,,,,579.267,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:40
+omp,ref,20k_20k_s77,3,20000,20000,11 threads dynamic:16,,,,551.840,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:43
+omp,ref,20k_20k_s77,3,20000,20000,12 threads dynamic:16,,,,522.340,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:45
+omp,ref,20k_20k_s77,3,20000,20000,13 threads dynamic:16,,,,495.851,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:47
+omp,ref,20k_20k_s77,3,20000,20000,14 threads dynamic:16,,,,481.485,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:49
+omp,ref,20k_20k_s77,3,20000,20000,15 threads dynamic:16,,,,446.967,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:50
+omp,ref,20k_20k_s77,3,20000,20000,16 threads dynamic:16,,,,427.954,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:52
+omp,ref,20k_20k_s77,3,20000,20000,17 threads dynamic:16,,,,401.256,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:54
+omp,ref,20k_20k_s77,3,20000,20000,18 threads dynamic:16,,,,379.774,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:55
+omp,ref,20k_20k_s77,3,20000,20000,19 threads dynamic:16,,,,356.433,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:57
+omp,ref,20k_20k_s77,3,20000,20000,20 threads dynamic:16,,,,341.917,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:27:58
+omp,ref,20k_20k_s77,3,20000,20000,21 threads dynamic:16,,,,328.513,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:00
+omp,ref,20k_20k_s77,3,20000,20000,22 threads dynamic:16,,,,316.088,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:01
+omp,ref,20k_20k_s77,3,20000,20000,23 threads dynamic:16,,,,308.433,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:02
+omp,ref,20k_20k_s77,3,20000,20000,24 threads dynamic:16,,,,300.524,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:03
+omp,ref,20k_20k_s77,3,20000,20000,8 threads static,,,,710.728,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:12
+omp,ref,20k_20k_s77,3,20000,20000,16 threads static,,,,503.375,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:14
+omp,ref,20k_20k_s77,3,20000,20000,24 threads static,,,,346.305,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:15
+omp,ref,20k_20k_s77,15,20000,20000,8 threads dynamic:16,,,,653.204,0.766700,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:18
+omp,ref,20k_20k_s77,15,20000,20000,24 threads dynamic:16,,,,304.233,0.766700,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:19
+omp,ref,20k_20k_s77,30,20000,20000,8 threads dynamic:16,,,,663.194,0.741000,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:22
+omp,ref,20k_20k_s77,30,20000,20000,24 threads dynamic:16,,,,320.314,0.741000,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:23
+omp,ref,20k_20k_s77,60,20000,20000,8 threads dynamic:16,,,,683.261,0.712100,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:26
+omp,ref,20k_20k_s77,60,20000,20000,24 threads dynamic:16,,,,325.199,0.712100,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:27
+omp,ref,20k_20k_s77,3,20000,20000,24 threads dynamic:16,,,,302.446,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:28:28

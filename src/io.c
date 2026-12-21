@@ -167,7 +167,13 @@ int results_append(const char *csv_path, const ResultRow *r) {
     time_t t = time(NULL);
     strftime(date, sizeof date, "%Y-%m-%dT%H:%M:%S", localtime(&t));
 
-    fprintf(f, "%s,%s,%s,%d,%d,%d,%s,", r->impl, r->variant, r->dataset, r->k, r->n_ref, r->n_query, r->config);
+    /* CSV cells are not quoted: a comma in the free-text config would shift every column. */
+    char config[256];
+    snprintf(config, sizeof config, "%s", r->config);
+    for (char *c = config; *c; c++)
+        if (*c == ',' || *c == '\n') *c = ';';
+
+    fprintf(f, "%s,%s,%s,%d,%d,%d,%s,", r->impl, r->variant, r->dataset, r->k, r->n_ref, r->n_query, config);
     put_num(f, r->h2d_ms, "%.3f");    fputc(',', f);
     put_num(f, r->kernel_ms, "%.3f"); fputc(',', f);
     put_num(f, r->d2h_ms, "%.3f");    fputc(',', f);

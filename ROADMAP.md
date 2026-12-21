@@ -46,8 +46,8 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
       (note that sklearn's tie-breaking differs; compare neighbour sets, not only labels).
 
 ## M5 — Fair CPU baseline: OpenMP
-- [ ] `src/knn_omp.c`, compiled with `-O3 -march=native -fopenmp`, `--threads`.
-- [ ] Thread-scaling run 1 → 24. Expect a knee around 8 (performance cores). Explain it in the notes.
+- [x] `src/knn_omp.c`, compiled with `-O3 -march=native -fopenmp`, `--threads`.
+- [x] Thread-scaling run 1 → 24. Expect a knee around 8 (performance cores). Explain it in the notes.
 
 **Done when:** GPU speedups are reported against both 1 thread and the best OpenMP time.
 

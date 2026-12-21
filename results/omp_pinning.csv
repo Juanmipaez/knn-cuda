@@ -1,0 +1,9 @@
+implementation,variant,dataset,k,n_ref,n_query,config,h2d_ms,kernel_ms,d2h_ms,total_ms,accuracy,mismatches,gpu,cpu,date
+omp,ref,20k_20k_s77,3,20000,20000,8 threads dynamic:16 taskset -c 0-7,,,,633.519,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:30:07
+omp,ref,20k_20k_s77,3,20000,20000,16 threads dynamic:16 taskset -c 8-23,,,,378.350,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:30:08
+omp,ref,20k_20k_s77,3,20000,20000,4 threads dynamic:16 taskset -c 8-11,,,,1300.192,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:30:14
+omp,ref,20k_20k_s77,3,20000,20000,8 threads dynamic:16 taskset -c 8-15,,,,629.910,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:30:16
+omp,ref,20k_20k_s77,3,20000,20000,1 threads dynamic:16 taskset -c 0,,,,4330.393,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:30:34
+omp,ref,20k_20k_s77,3,20000,20000,1 threads dynamic:16 taskset -c 8,,,,5031.826,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:30:54
+omp,ref,20k_20k_s77,3,20000,20000,1 threads dynamic:16 taskset -c 23,,,,5033.117,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:31:15
+omp,ref,20k_20k_s77,3,20000,20000,24 threads dynamic:16 taskset -c 0-23,,,,296.891,0.796600,0,,Intel(R) Core(TM) Ultra 9 275HX,2026-12-20T21:31:16

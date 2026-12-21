@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Run knn_cpu and knn_cuda_v0 on the tiny test cases and compare everything.
+"""Run knn_cpu, knn_omp and knn_cuda_v0 on the tiny test cases and compare everything.
 
 For every case and every k:
   1. the NumPy oracle (an independent implementation of the spec) must equal the
      hand-derived labels, when the case has them;
   2. knn_cpu must equal the oracle;
-  3. knn_cuda_v0, for several launch configs (including ones with far fewer threads
+  3. knn_omp, for several thread counts and both schedules (more threads than queries
+     included), must equal the oracle, and its own --check must report 0 mismatches;
+  4. knn_cuda_v0, for several launch configs (including ones with far fewer threads
      than queries, to exercise the grid-stride loop), must equal the oracle, and its
      own --check against the CPU labels must report 0 mismatches.
 Plus a few checks on the CLIs: a wrong --check file exits 3, a bad k exits 2.
@@ -24,6 +26,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cases import all_cases  # noqa: E402
 
+OMP_CONFIGS = [(1, 16), (3, 1), (24, 16), (4, 0)]  # (threads, chunk); chunk 0 = static schedule
 CUDA_CONFIGS = [(160, 128), (1, 2)]  # (blocks, threads); the second has 2 threads for many queries
 MAX_LABELS = 16
 
@@ -91,8 +94,9 @@ def main():
     args = ap.parse_args()
 
     cpu_bin = os.path.join(args.build, "knn_cpu")
+    omp_bin = os.path.join(args.build, "knn_omp")
     cuda_bin = os.path.join(args.build, "knn_cuda_v0")
-    for b in [cpu_bin] + ([] if args.cpu_only else [cuda_bin]):
+    for b in [cpu_bin, omp_bin] + ([] if args.cpu_only else [cuda_bin]):
         if not os.path.exists(b):
             sys.exit(f"{b} not found: run `make` first")
 
@@ -120,6 +124,15 @@ def main():
             if first_dir is None:
                 first_dir, first_k = d, (k, cpu_out, n_ref)
 
+            for threads, chunk in OMP_CONFIGS:
+                omp_out = os.path.join(root, f"{c['name']}_k{k}_omp.bin")
+                r = run([omp_bin, "--data", d, "--k", str(k), "--threads", str(threads), "--chunk", str(chunk),
+                         "--reps", "1", "--no-csv", "--check", cpu_out, "--out-labels", omp_out])
+                t.check(r.returncode == 0, f"{tag} {threads} threads chunk {chunk}: knn_omp exits 0 (--check clean)",
+                        f"exit {r.returncode}: {r.stdout.strip()} {r.stderr.strip()}")
+                if os.path.exists(omp_out):
+                    t.labels_equal(np.fromfile(omp_out, dtype="<i4"), want, f"{tag} {threads} threads chunk {chunk}: knn_omp vs oracle")
+
             if args.cpu_only:
                 continue
             for blocks, threads in CUDA_CONFIGS:
@@ -138,12 +151,16 @@ def main():
         bad[0] += 1  # corrupt one label
         bad_path = os.path.join(root, "corrupted_labels.bin")
         bad.astype("<i4").tofile(bad_path)
-        for name, binary in [("knn_cpu", cpu_bin), ("knn_cuda_v0", cuda_bin)]:
+        for name, binary in [("knn_cpu", cpu_bin), ("knn_omp", omp_bin), ("knn_cuda_v0", cuda_bin)]:
             if args.cpu_only and name != "knn_cpu":
                 continue
             for badk in (0, n_ref + 1):
                 r = run([binary, "--data", first_dir, "--k", str(badk), "--no-csv"])
                 t.check(r.returncode == 2, f"{name}: k={badk} (n_ref={n_ref}) is rejected with exit 2", f"exit {r.returncode}")
+        r = run([omp_bin, "--data", first_dir, "--k", str(k), "--reps", "1", "--no-csv", "--check", bad_path])
+        t.check(r.returncode == 3 and "mismatches vs CPU=1" in r.stdout,
+                "knn_omp: --check with a corrupted file reports 1 mismatch and exits 3",
+                f"exit {r.returncode}: {r.stdout.strip()}")
         if not args.cpu_only:
             r = run([cuda_bin, "--data", first_dir, "--k", str(k), "--reps", "1", "--no-csv", "--check", bad_path])
             t.check(r.returncode == 3 and "mismatches vs CPU=1" in r.stdout,
