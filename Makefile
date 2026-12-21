@@ -13,7 +13,10 @@ CC      ?= gcc
 CFLAGS   = -O3 -std=c11 -Wall -Wextra -ffp-contract=off
 LDLIBS   = -lm
 
-.PHONY: all test clean
+# Python for the tests: the project venv if it exists (needs numpy; check_sklearn also needs scikit-learn).
+PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+
+.PHONY: all test test-sklearn clean
 all: $(BUILD)/hello $(BUILD)/knn_cpu $(BUILD)/knn_cuda_v0
 
 $(BUILD)/hello: src/hello.cu | $(BUILD)
@@ -32,8 +35,13 @@ $(BUILD)/knn_cpu: src/knn_cpu.c src/io.c src/common.h | $(BUILD)
 $(BUILD):
 	mkdir -p $(BUILD)
 
+# Tiny hand-checked cases: CPU reference, CUDA v0 and a NumPy oracle must all agree.
 test: all
-	@echo "no tests yet (see M4)"
+	$(PYTHON) tests/run_tests.py --build $(BUILD)
+
+# Slower cross-check against scikit-learn on data/20k_20k_s77 (needs results/labels/cpu_*.bin).
+test-sklearn: all
+	$(PYTHON) tests/check_sklearn.py
 
 clean:
 	rm -rf $(BUILD)

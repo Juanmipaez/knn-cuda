@@ -40,9 +40,9 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 **Done when:** 0 mismatches vs CPU for all four k values, and the first 5070 vs T4 comparison is written down.
 
 ## M4 — Tests and accuracy checks
-- [ ] `tests/`: tiny hand-made datasets with known answers (ties, k = 1, k = n_ref, duplicate points).
-- [ ] `make test` runs CPU and GPU on them and compares.
-- [ ] `tests/check_sklearn.py`: cross-check neighbours/accuracy with scikit-learn's brute-force KNN on the 20k split
+- [x] `tests/`: tiny hand-made datasets with known answers (ties, k = 1, k = n_ref, duplicate points).
+- [x] `make test` runs CPU and GPU on them and compares.
+- [x] `tests/check_sklearn.py`: cross-check neighbours/accuracy with scikit-learn's brute-force KNN on the 20k split
       (note that sklearn's tie-breaking differs; compare neighbour sets, not only labels).
 
 ## M5 — Fair CPU baseline: OpenMP
