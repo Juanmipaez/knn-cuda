@@ -41,6 +41,9 @@ typedef struct {
 } ResultRow;
 
 /* io.c ---------------------------------------------------------------- */
+#ifdef __cplusplus
+extern "C" {
+#endif
 int    split_load(const char *dir, Split *s); /* 0 on success, -1 on error (message on stderr) */
 void   split_free(Split *s);
 int    labels_save(const char *path, const int *labels, int n);
@@ -50,5 +53,8 @@ double now_sec(void);                         /* CLOCK_MONOTONIC, seconds */
 double median(const double *v, int n);        /* does not modify v */
 void   cpu_name(char *buf, size_t n);         /* from /proc/cpuinfo */
 void   path_basename(const char *path, char *buf, size_t n); /* last component, ignoring trailing '/' */
+#ifdef __cplusplus
+}
+#endif
 
 #endif

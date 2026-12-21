@@ -33,9 +33,9 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 **Done when:** accuracy is printed for k = 3, 15, 30, 60 and the labels are saved for later comparison.
 
 ## M3 — CUDA v0 (naive, port of the course idea)
-- [ ] `src/knn_cuda_v0.cu`: one thread per query (grid-stride loop instead of manual chunking), everything in global memory.
-- [ ] CLI: `--k --blocks --threads --reps --check <cpu_labels>`. cudaEvent timing split into h2d / kernel / d2h.
-- [ ] Error-checking macro for every CUDA call.
+- [x] `src/knn_cuda_v0.cu`: one thread per query (grid-stride loop instead of manual chunking), everything in global memory.
+- [x] CLI: `--k --blocks --threads --reps --check <cpu_labels>`. cudaEvent timing split into h2d / kernel / d2h.
+- [x] Error-checking macro for every CUDA call.
 
 **Done when:** 0 mismatches vs CPU for all four k values, and the first 5070 vs T4 comparison is written down.
 
