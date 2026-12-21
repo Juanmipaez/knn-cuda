@@ -18,6 +18,8 @@ The working plan is in `ROADMAP.md`. Work through it one milestone at a time.
   `git status`, `git diff` and `git log` are fine.
 - When a milestone (or a sensible sub-step) is done: stop, summarize what changed, list the files,
   and **propose** a commit message (imperative, English, ≤ 72 chars). Then wait.
+  Always state which files the message covers: give the exact `git add <files>` line, or say `git add .` if
+  everything pending belongs in that commit. If the work needs several commits, give one `git add` + message per commit.
 - Never commit data: `data/`, `*.bin`, `*.csv` from the dataset, and large result dumps stay out of git
   (see `.gitignore`). Small result CSVs in `results/` and plots in `docs/img/` are fine.
 - **Never invent numbers.** Every number in the README or docs must come from a file in `results/`
@@ -73,5 +75,5 @@ notebooks/  original course notebook (reference only)
 
 ## Commands (keep this section up to date as they are created)
 - `make` / `make ARCH=sm_75` / `make test` / `make clean`
-- `python scripts/prepare_data.py --help`
+- `.venv/bin/python scripts/download_data.py` (once) then `.venv/bin/python scripts/prepare_data.py [--full]`
 - `python bench/run_benchmarks.py --help`

@@ -17,11 +17,11 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 **Done when:** `make` builds an empty target cleanly, and the hello kernel ran on the 5070.
 
 ## M1 — Data pipeline
-- [ ] `scripts/download_data.py`: get covtype (UCI direct download if it works without an account, else kagglehub) → `data/raw/`.
-- [ ] `scripts/prepare_data.py --n-ref 20000 --n-query 20000 --seed 77` and `--full` (80/20 split).
+- [x] `scripts/download_data.py`: get covtype (UCI direct download if it works without an account, else kagglehub) → `data/raw/`.
+- [x] `scripts/prepare_data.py --n-ref 20000 --n-query 20000 --seed 77` and `--full` (80/20 split).
       Normalization per the spec. Writes float32 features + int32 labels (reference **and** query) to `data/<name>/`
       plus a small `meta.json` (sizes, seed, feature count, means/stds).
-- [ ] Document the binary format in `docs/data_format.md`.
+- [x] Document the binary format in `docs/data_format.md`.
 
 **Done when:** sizes are verified by the script, and the 20k/20k split reproduces the course split (same seed and sampling).
 
