@@ -71,9 +71,9 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 **Done when:** v0 → v1 → v2 (own) → v2 (cuBLAS) timings are in one table and one plot.
 
 ## M9 — Full dataset
-- [ ] `--full` split (~465k reference × ~116k query ≈ 54 billion distances). Chunking is mandatory
-      (the full distance matrix would be ~200 GB).
-- [ ] Accuracy vs k plot on the full data. Time for the best GPU variant vs best OpenMP (CPU only if feasible, else extrapolate clearly labelled).
+- [x] `--full` split (~465k reference × ~116k query ≈ 54 billion distances). Chunking is mandatory
+      (the full distance matrix would be ~200 GB). (v2 chunks the queries; v0/v1 need no distance matrix. Results in `docs/full_dataset.md`.)
+- [x] Accuracy vs k plot on the full data. Time for the best GPU variant vs best OpenMP (CPU only if feasible, else extrapolate clearly labelled). (Single-thread CPU was feasible: measured at k = 3, 610 s.)
 
 ## M10 — Polish and publish
 - [ ] README: hero plot, results table, "what I optimized and why", how to reproduce, hardware, credits, license (MIT).

@@ -89,3 +89,5 @@ notebooks/  original course notebook (reference only)
   `--check` classifies each label mismatch as near-tie or real (`--tol`), exits 3 only on a real one; links `-lcublas`)
 - `.venv/bin/python scripts/download_data.py` (once) then `.venv/bin/python scripts/prepare_data.py [--full]`
 - `python bench/run_benchmarks.py --help`
+  (full split: `--data data/full_s77 --results results/full.csv --sweep full|fullchunk|fullacc|fullcpu`; OpenMP writes the
+  reference labels there since single-thread is ~10 min per run; results in `docs/full_dataset.md`)

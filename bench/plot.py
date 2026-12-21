@@ -7,6 +7,10 @@
   launch_heatmap.png  CUDA v0 total time over blocks x threads
   gpu_variants.png    v0 -> v1 -> v2 (own GEMM) -> v2 (cuBLAS): total time vs k
 
+With results/full.csv (full 80/20 split, see run_benchmarks.py --sweep full*) also:
+  full_accuracy_vs_k.png  accuracy vs k on the full split (v2 cuBLAS), with the 20k x 20k points for contrast
+  full_time.png           total time per implementation at k=3 on the full split, speedups labelled
+
 Every number comes from the CSV; nothing is typed in by hand.
 """
 import argparse
@@ -151,9 +155,62 @@ def plot_launch_heatmap(df, out):
     fig.savefig(out, dpi=150)
 
 
+FULL_CHUNK_CFG = "cublas chunk2048"
+FULL_IMPLS = [("cpu", "ref", "CPU, 1 thread", "#6b7280"), ("omp", "ref", "OpenMP, 24 threads", "#2a7de1"),
+              ("cuda", "v0", "CUDA v0", "#b7d98a"), ("cuda", "v1", "CUDA v1", "#8fc43f"),
+              ("cuda", "v2-own", "CUDA v2 own SGEMM", "#4d8f00"), ("cuda", "v2-cublas", "CUDA v2 cuBLAS", "#2f5d00")]
+
+
+def plot_full_accuracy(full, small, out):
+    a = full[(full.variant == "v2-cublas") & (full.config == FULL_CHUNK_CFG)].sort_values("k")
+    n_ref, n_q = int(a.n_ref.iloc[0]), int(a.n_query.iloc[0])
+    fig, ax = plt.subplots(figsize=(6.5, 4))
+    ax.plot(a.k, a.accuracy * 100, "o-", color=COLORS["cuda"], label=f"{n_ref:,} reference plots")
+    s = small[small.implementation == "cpu"].sort_values("k")
+    ax.plot(s.k, s.accuracy * 100, "s--", color=COLORS["cpu"], label=f"{int(s.n_ref.iloc[0]):,} reference plots")
+    best = a.loc[a.accuracy.idxmax()]
+    ax.annotate(f"best k={int(best.k)}: {best.accuracy * 100:.2f}%", (best.k, best.accuracy * 100),
+                textcoords="offset points", xytext=(40, -30), fontsize=8, arrowprops={"arrowstyle": "-", "color": "#999"})
+    ax.set_xscale("log")
+    ax.set_xticks([1, 3, 5, 10, 20, 50, 100, 150], ["1", "3", "5", "10", "20", "50", "100", "150"])
+    ax.set_xlabel("k (log)")
+    ax.set_ylabel("accuracy on the query set (%)")
+    ax.set_title(f"Accuracy vs k ({n_q:,} queries)")
+    ax.legend(frameon=False)
+    style(ax)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150)
+
+
+def plot_full_time(full, out):
+    k = 3
+    rows = []
+    for impl, var, name, color in FULL_IMPLS:
+        g = full[(full.implementation == impl) & (full.variant == var) & (full.k == k)]
+        if impl == "cuda" and var != "v0" and var != "v1":
+            g = g[g.config == f"{var.split('-')[1]} chunk2048"]
+        if len(g):
+            rows.append((name, color, g.total_ms.iloc[0] / 1e3))
+    cpu_s = next(t for n, _, t in rows if n.startswith("CPU"))
+    fig, ax = plt.subplots(figsize=(7, 4))
+    bars = ax.barh([n for n, _, _ in rows], [t for _, _, t in rows], color=[c for _, c, _ in rows])
+    ax.bar_label(bars, labels=[f"{t:.1f} s" if t == cpu_s else f"{t:.2f} s ({cpu_s / t:.0f}x)"
+                               for _, _, t in rows], fontsize=8, padding=3)
+    ax.set_xscale("log")
+    ax.set_xlim(right=max(t for _, _, t in rows) * 12)
+    ax.invert_yaxis()
+    ax.set_xlabel("total time (s, log); in brackets: speedup over 1-thread CPU")
+    n_ref, n_q = int(full.n_ref.iloc[0]), int(full.n_query.iloc[0])
+    ax.set_title(f"Full dataset, k={k} ({n_ref:,} x {n_q:,})")
+    style(ax)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", default="results/sweep.csv")
+    ap.add_argument("--full-results", default="results/full.csv")
     ap.add_argument("--out", default="docs/img")
     a = ap.parse_args()
     df = pd.read_csv(ROOT / a.results)
@@ -164,6 +221,10 @@ def main():
     plot_thread_scaling(df, out / "thread_scaling.png")
     plot_launch_heatmap(df, out / "launch_heatmap.png")
     plot_gpu_variants(df, out / "gpu_variants.png")
+    if (ROOT / a.full_results).exists():
+        full = pd.read_csv(ROOT / a.full_results)
+        plot_full_accuracy(full, df, out / "full_accuracy_vs_k.png")
+        plot_full_time(full, out / "full_time.png")
     print("wrote", ", ".join(sorted(p.name for p in out.glob("*.png"))))
 
 
