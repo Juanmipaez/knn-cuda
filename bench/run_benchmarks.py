@@ -31,6 +31,7 @@ OMP_THREADS = list(range(1, 25))
 OMP_CHUNK = 16
 CUDA_BLOCKS = [20, 40, 80, 160, 320, 640, 1280]
 CUDA_THREADS = [32, 64, 128, 256, 512, 1024]
+V1_MAX_THREADS = 512  # v1 uses 96 registers/thread: 1024-thread blocks cannot launch
 CUDA_DEFAULT = (160, 128)  # the course configuration
 
 KEY_FIELDS = ("implementation", "variant", "dataset", "k", "config")
@@ -64,15 +65,16 @@ def omp_job(k, threads, chunk=OMP_CHUNK):
                ["--threads", str(threads), "--chunk", str(chunk)])
 
 
-def cuda_job(k, blocks, threads):
-    return Job("cuda", "v0", k, f"{blocks}x{threads}",
+def cuda_job(k, blocks, threads, variant="v0"):
+    return Job("cuda", variant, k, f"{blocks}x{threads}",
                ["--blocks", str(blocks), "--threads", str(threads)])
 
 
 def sweep_k():
     jobs = []
     for k in KS:
-        jobs += [cpu_job(k), omp_job(k, 24), cuda_job(k, *CUDA_DEFAULT)]
+        jobs += [cpu_job(k), omp_job(k, 24), cuda_job(k, *CUDA_DEFAULT),
+                 cuda_job(k, *CUDA_DEFAULT, variant="v1")]
     return jobs
 
 
@@ -83,7 +85,8 @@ def sweep_threads():
 
 
 def sweep_launch():
-    return [cuda_job(3, b, t) for b in CUDA_BLOCKS for t in CUDA_THREADS]
+    return [cuda_job(3, b, t, v) for v in ("v0", "v1") for b in CUDA_BLOCKS for t in CUDA_THREADS
+            if not (v == "v1" and t > V1_MAX_THREADS)]
 
 
 SWEEPS = {"k": sweep_k, "threads": sweep_threads, "launch": sweep_launch}

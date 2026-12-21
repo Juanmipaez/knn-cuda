@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run knn_cpu, knn_omp and knn_cuda_v0 on the tiny test cases and compare everything.
+"""Run knn_cpu, knn_omp, knn_cuda_v0 and knn_cuda_v1 on the tiny test cases and compare everything.
 
 For every case and every k:
   1. the NumPy oracle (an independent implementation of the spec) must equal the
@@ -96,7 +96,8 @@ def main():
     cpu_bin = os.path.join(args.build, "knn_cpu")
     omp_bin = os.path.join(args.build, "knn_omp")
     cuda_bin = os.path.join(args.build, "knn_cuda_v0")
-    for b in [cpu_bin, omp_bin] + ([] if args.cpu_only else [cuda_bin]):
+    v1_bin = os.path.join(args.build, "knn_cuda_v1")
+    for b in [cpu_bin, omp_bin] + ([] if args.cpu_only else [cuda_bin, v1_bin]):
         if not os.path.exists(b):
             sys.exit(f"{b} not found: run `make` first")
 
@@ -144,6 +145,23 @@ def main():
                 if os.path.exists(gpu_out):
                     t.labels_equal(np.fromfile(gpu_out, dtype="<i4"), want, f"{tag} <<<{blocks},{threads}>>>: cuda v0 vs oracle")
 
+            # v1 is compiled for 54 features: run it on the 54-feature cases (tile tail 300 = 2*128 + 44,
+            # query count not a multiple of the block size), and check it refuses anything else.
+            for blocks, threads in CUDA_CONFIGS:
+                gpu_out = os.path.join(root, f"{c['name']}_k{k}_gpu_v1.bin")
+                if os.path.exists(gpu_out):
+                    os.remove(gpu_out)
+                r = run([v1_bin, "--data", d, "--k", str(k), "--blocks", str(blocks), "--threads", str(threads),
+                         "--reps", "1", "--no-csv", "--check", cpu_out, "--out-labels", gpu_out])
+                if c["ref_x"].shape[1] != 54:
+                    t.check(r.returncode == 2, f"{tag}: knn_cuda_v1 rejects {c['ref_x'].shape[1]} features with exit 2",
+                            f"exit {r.returncode}")
+                    break
+                t.check(r.returncode == 0, f"{tag} <<<{blocks},{threads}>>>: knn_cuda_v1 exits 0 (--check clean)",
+                        f"exit {r.returncode}: {r.stdout.strip()} {r.stderr.strip()}")
+                if os.path.exists(gpu_out):
+                    t.labels_equal(np.fromfile(gpu_out, dtype="<i4"), want, f"{tag} <<<{blocks},{threads}>>>: cuda v1 vs oracle")
+
     # ---- CLI behaviour ------------------------------------------------------
     if first_dir:
         k, cpu_out, n_ref = first_k
@@ -151,7 +169,7 @@ def main():
         bad[0] += 1  # corrupt one label
         bad_path = os.path.join(root, "corrupted_labels.bin")
         bad.astype("<i4").tofile(bad_path)
-        for name, binary in [("knn_cpu", cpu_bin), ("knn_omp", omp_bin), ("knn_cuda_v0", cuda_bin)]:
+        for name, binary in [("knn_cpu", cpu_bin), ("knn_omp", omp_bin), ("knn_cuda_v0", cuda_bin), ("knn_cuda_v1", v1_bin)]:
             if args.cpu_only and name != "knn_cpu":
                 continue
             for badk in (0, n_ref + 1):

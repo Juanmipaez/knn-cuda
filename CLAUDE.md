@@ -83,5 +83,6 @@ notebooks/  original course notebook (reference only)
   (same CSV options plus `--note TEXT` for the CSV config cell; `--chunk 0` = static schedule; exits 3 on label mismatch)
 - `build/knn_cuda_v0 --data data/20k_20k_s77 --k 3 --blocks 160 --threads 128 --reps 3 --check results/labels/cpu_20k_20k_s77_k3.bin`
   (same CSV/`--no-csv`/`--results`/`--out-labels` options; exits 3 if any label differs from the check file)
+- `build/knn_cuda_v1 ...` same options as v0; shared-memory tiling, needs 54 features, max 640 threads/block (96 regs/thread)
 - `.venv/bin/python scripts/download_data.py` (once) then `.venv/bin/python scripts/prepare_data.py [--full]`
 - `python bench/run_benchmarks.py --help`

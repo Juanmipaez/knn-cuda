@@ -56,9 +56,9 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 - [x] `bench/plot.py`: time vs k, speedup bars, thread scaling, launch-config heatmap → `docs/img/*.png`.
 
 ## M7 — CUDA v1: shared-memory tiling
-- [ ] Reference points loaded cooperatively into shared memory in tiles; each thread still owns a query.
-- [ ] Check coalescing (consider a feature-major layout); compare block sizes.
-- [ ] Optional: profile v0 vs v1 with Nsight Compute (`ncu`) and note memory throughput.
+- [x] Reference points loaded cooperatively into shared memory in tiles; each thread still owns a query.
+- [x] Check coalescing (consider a feature-major layout); compare block sizes. (Tile load is one contiguous slab, so no transpose needed; block sizes swept in `results/sweep.csv`.)
+- [ ] Optional (`ncu` not installed here): profile v0 vs v1 with Nsight Compute (`ncu`) and note memory throughput.
 
 **Done when:** v1 matches the CPU exactly, and its speedup over v0 is measured and explained.
 

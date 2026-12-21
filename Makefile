@@ -17,7 +17,7 @@ LDLIBS   = -lm
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
 .PHONY: all test test-sklearn clean
-all: $(BUILD)/hello $(BUILD)/knn_cpu $(BUILD)/knn_omp $(BUILD)/knn_cuda_v0
+all: $(BUILD)/hello $(BUILD)/knn_cpu $(BUILD)/knn_omp $(BUILD)/knn_cuda_v0 $(BUILD)/knn_cuda_v1
 
 $(BUILD)/hello: src/hello.cu | $(BUILD)
 	$(NVCC) $(NVCCFLAGS) $< -o $@
@@ -28,6 +28,9 @@ $(BUILD)/io.o: src/io.c src/common.h | $(BUILD)
 
 $(BUILD)/knn_cuda_v0: src/knn_cuda_v0.cu src/cuda_util.cuh src/common.h $(BUILD)/io.o | $(BUILD)
 	$(NVCC) $(NVCCFLAGS) -fmad=false src/knn_cuda_v0.cu $(BUILD)/io.o -o $@
+
+$(BUILD)/knn_cuda_v1: src/knn_cuda_v1.cu src/cuda_util.cuh src/common.h $(BUILD)/io.o | $(BUILD)
+	$(NVCC) $(NVCCFLAGS) -fmad=false src/knn_cuda_v1.cu $(BUILD)/io.o -o $@
 
 $(BUILD)/knn_cpu: src/knn_cpu.c src/io.c src/common.h | $(BUILD)
 	$(CC) $(CFLAGS) src/knn_cpu.c src/io.c -o $@ $(LDLIBS)
