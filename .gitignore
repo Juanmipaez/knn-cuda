@@ -1,0 +1,8 @@
+data/
+*.bin
+build/
+__pycache__/
+.venv/
+*.nsys-rep
+*.ncu-rep
+*.raw
