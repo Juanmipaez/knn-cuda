@@ -84,5 +84,8 @@ notebooks/  original course notebook (reference only)
 - `build/knn_cuda_v0 --data data/20k_20k_s77 --k 3 --blocks 160 --threads 128 --reps 3 --check results/labels/cpu_20k_20k_s77_k3.bin`
   (same CSV/`--no-csv`/`--results`/`--out-labels` options; exits 3 if any label differs from the check file)
 - `build/knn_cuda_v1 ...` same options as v0; shared-memory tiling, needs 54 features, max 640 threads/block (96 regs/thread)
+- `build/knn_cuda_v2 --data data/20k_20k_s77 --k 3 --gemm own|cublas --chunk 4096 --check results/labels/cpu_20k_20k_s77_k3.bin`
+  (GEMM distances + warp-per-query top-k kernel; variants `v2-own` / `v2-cublas` in the CSV; built with FMA on, so
+  `--check` classifies each label mismatch as near-tie or real (`--tol`), exits 3 only on a real one; links `-lcublas`)
 - `.venv/bin/python scripts/download_data.py` (once) then `.venv/bin/python scripts/prepare_data.py [--full]`
 - `python bench/run_benchmarks.py --help`

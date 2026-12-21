@@ -17,7 +17,7 @@ LDLIBS   = -lm
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
 .PHONY: all test test-sklearn clean
-all: $(BUILD)/hello $(BUILD)/knn_cpu $(BUILD)/knn_omp $(BUILD)/knn_cuda_v0 $(BUILD)/knn_cuda_v1
+all: $(BUILD)/hello $(BUILD)/knn_cpu $(BUILD)/knn_omp $(BUILD)/knn_cuda_v0 $(BUILD)/knn_cuda_v1 $(BUILD)/knn_cuda_v2
 
 $(BUILD)/hello: src/hello.cu | $(BUILD)
 	$(NVCC) $(NVCCFLAGS) $< -o $@
@@ -31,6 +31,10 @@ $(BUILD)/knn_cuda_v0: src/knn_cuda_v0.cu src/cuda_util.cuh src/common.h $(BUILD)
 
 $(BUILD)/knn_cuda_v1: src/knn_cuda_v1.cu src/cuda_util.cuh src/common.h $(BUILD)/io.o | $(BUILD)
 	$(NVCC) $(NVCCFLAGS) -fmad=false src/knn_cuda_v1.cu $(BUILD)/io.o -o $@
+
+# v2 keeps FMA on (faster; the GEMM changes the rounding anyway, mismatches are analysed, not forbidden).
+$(BUILD)/knn_cuda_v2: src/knn_cuda_v2.cu src/cuda_util.cuh src/common.h $(BUILD)/io.o | $(BUILD)
+	$(NVCC) $(NVCCFLAGS) src/knn_cuda_v2.cu $(BUILD)/io.o -lcublas -o $@
 
 $(BUILD)/knn_cpu: src/knn_cpu.c src/io.c src/common.h | $(BUILD)
 	$(CC) $(CFLAGS) src/knn_cpu.c src/io.c -o $@ $(LDLIBS)

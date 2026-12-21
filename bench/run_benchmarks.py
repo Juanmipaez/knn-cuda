@@ -9,8 +9,9 @@ interrupted sweep can simply be started again.
 Sweeps (see SWEEPS below):
   k        every implementation at its best known config, k in {3,15,30,60}
   threads  OpenMP thread scaling 1..24, plus static vs dynamic scheduling (k=3)
-  launch   CUDA v0 launch-config grid, blocks x threads (k=3)
-  all      the three above (default)
+  launch   CUDA v0/v1 launch-config grid, blocks x threads (k=3)
+  chunk    CUDA v2 (own and cuBLAS GEMM) query-chunk size (k=3)
+  all      the four above (default)
 
 Examples:
   python bench/run_benchmarks.py --dry-run
@@ -33,6 +34,9 @@ CUDA_BLOCKS = [20, 40, 80, 160, 320, 640, 1280]
 CUDA_THREADS = [32, 64, 128, 256, 512, 1024]
 V1_MAX_THREADS = 512  # v1 uses 96 registers/thread: 1024-thread blocks cannot launch
 CUDA_DEFAULT = (160, 128)  # the course configuration
+V2_GEMMS = ["own", "cublas"]
+V2_CHUNK = 4096  # default chunk of the k sweep
+V2_CHUNKS = [256, 512, 1024, 2048, 4096, 8192, 20000]
 
 KEY_FIELDS = ("implementation", "variant", "dataset", "k", "config")
 
@@ -70,11 +74,16 @@ def cuda_job(k, blocks, threads, variant="v0"):
                ["--blocks", str(blocks), "--threads", str(threads)])
 
 
+def v2_job(k, gemm, chunk=V2_CHUNK):
+    return Job("cuda", f"v2-{gemm}", k, f"{gemm} chunk{chunk}", ["--gemm", gemm, "--chunk", str(chunk)])
+
+
 def sweep_k():
     jobs = []
     for k in KS:
         jobs += [cpu_job(k), omp_job(k, 24), cuda_job(k, *CUDA_DEFAULT),
                  cuda_job(k, *CUDA_DEFAULT, variant="v1")]
+        jobs += [v2_job(k, g) for g in V2_GEMMS]
     return jobs
 
 
@@ -89,11 +98,15 @@ def sweep_launch():
             if not (v == "v1" and t > V1_MAX_THREADS)]
 
 
-SWEEPS = {"k": sweep_k, "threads": sweep_threads, "launch": sweep_launch}
+def sweep_chunk():
+    return [v2_job(3, g, c) for g in V2_GEMMS for c in V2_CHUNKS]
+
+
+SWEEPS = {"k": sweep_k, "threads": sweep_threads, "launch": sweep_launch, "chunk": sweep_chunk}
 
 
 def binary(job):
-    return BUILD / {"cpu": "knn_cpu", "omp": "knn_omp", "cuda": f"knn_cuda_{job.variant}"}[job.impl]
+    return BUILD / {"cpu": "knn_cpu", "omp": "knn_omp", "cuda": f"knn_cuda_{job.variant.split('-')[0]}"}[job.impl]
 
 
 def load_done(csv_path):

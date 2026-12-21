@@ -5,6 +5,7 @@
   speedup.png         speedup over the single-thread CPU reference, per k
   thread_scaling.png  OpenMP time/speedup vs threads, with the ideal line
   launch_heatmap.png  CUDA v0 total time over blocks x threads
+  gpu_variants.png    v0 -> v1 -> v2 (own GEMM) -> v2 (cuBLAS): total time vs k
 
 Every number comes from the CSV; nothing is typed in by hand.
 """
@@ -36,7 +37,7 @@ def best_per_k(df):
     """The default config of each implementation, one row per (impl, variant, k)."""
     cpu = df[df.implementation == "cpu"]
     omp = df[(df.implementation == "omp") & (df.config == OMP_DEFAULT)]
-    cuda = df[(df.implementation == "cuda") & (df.config == CUDA_DEFAULT)]
+    cuda = df[(df.implementation == "cuda") & df.config.isin([CUDA_DEFAULT, "own chunk4096", "cublas chunk4096"])]
     return pd.concat([cpu, omp, cuda])
 
 
@@ -100,8 +101,35 @@ def plot_thread_scaling(df, out):
     fig.savefig(out, dpi=150)
 
 
+def plot_gpu_variants(df, out):
+    d = df[(df.implementation == "cuda") & df.config.isin([CUDA_DEFAULT, "own chunk4096", "cublas chunk4096"])]
+    names = {"v0": "v0 naive", "v1": "v1 shared-memory tiles", "v2-own": "v2 own SGEMM + top-k",
+             "v2-cublas": "v2 cuBLAS + top-k"}
+    colors = {"v0": "#b7d98a", "v1": "#8fc43f", "v2-own": "#4d8f00", "v2-cublas": "#2f5d00"}
+    ks = sorted(d.k.unique())
+    x = np.arange(len(ks))
+    w = 0.8 / len(names)
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for n, (var, nm) in enumerate(names.items()):
+        g = d[d.variant == var].set_index("k").total_ms
+        bars = ax.bar(x + (n - (len(names) - 1) / 2) * w, [g[k] for k in ks], w, color=colors[var], label=nm)
+        ax.bar_label(bars, fmt="%.0f", fontsize=7, padding=2)
+    ax.set_yscale("log")
+    ax.set_xticks(x, [str(k) for k in ks])
+    ax.set_xlabel("k")
+    ax.set_ylabel("total time (ms, log)")
+    ax.set_title("CUDA variants, total time (20k x 20k)")
+    ax.legend(frameon=False, fontsize=8)
+    style(ax)
+    fig.tight_layout()
+    fig.savefig(out, dpi=150)
+    table = d.pivot(index="variant", columns="k", values="total_ms").loc[list(names)]
+    print("total ms per variant and k (from the CSV):")
+    print(table.round(2).to_string())
+
+
 def plot_launch_heatmap(df, out):
-    c = df[(df.implementation == "cuda") & (df.k == 3)].copy()
+    c = df[(df.implementation == "cuda") & (df.k == 3) & (df.variant == "v0")].copy()
     c["blocks"] = c.config.str.split("x").str[0].astype(int)
     c["threads"] = c.config.str.split("x").str[1].astype(int)
     p = c.pivot(index="blocks", columns="threads", values="total_ms").sort_index()
@@ -135,6 +163,7 @@ def main():
     plot_speedup(df, out / "speedup.png")
     plot_thread_scaling(df, out / "thread_scaling.png")
     plot_launch_heatmap(df, out / "launch_heatmap.png")
+    plot_gpu_variants(df, out / "gpu_variants.png")
     print("wrote", ", ".join(sorted(p.name for p in out.glob("*.png"))))
 
 

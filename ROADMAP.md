@@ -63,10 +63,10 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 **Done when:** v1 matches the CPU exactly, and its speedup over v0 is measured and explained.
 
 ## M8 — CUDA v2: distances as a matrix product + top-k kernel
-- [ ] ‖q − r‖² = ‖q‖² + ‖r‖² − 2·q·r. Compute the Q·Rᵀ block with (a) your own tiled SGEMM kernel, then (b) cuBLAS.
-- [ ] Separate top-k selection kernel (one warp or block per query).
-- [ ] Process the query set in chunks so the distance block fits in VRAM.
-- [ ] Mismatch analysis per the correctness policy.
+- [x] ‖q − r‖² = ‖q‖² + ‖r‖² − 2·q·r. Compute the Q·Rᵀ block with (a) your own tiled SGEMM kernel, then (b) cuBLAS.
+- [x] Separate top-k selection kernel (one warp or block per query).
+- [x] Process the query set in chunks so the distance block fits in VRAM.
+- [x] Mismatch analysis per the correctness policy. (`--check` re-examines every flipped query in double precision; on the 20k split there were 0 flips at k = 3/15/30/60, so that path has not fired on real data yet.)
 
 **Done when:** v0 → v1 → v2 (own) → v2 (cuBLAS) timings are in one table and one plot.
 

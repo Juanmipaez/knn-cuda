@@ -97,7 +97,8 @@ def main():
     omp_bin = os.path.join(args.build, "knn_omp")
     cuda_bin = os.path.join(args.build, "knn_cuda_v0")
     v1_bin = os.path.join(args.build, "knn_cuda_v1")
-    for b in [cpu_bin, omp_bin] + ([] if args.cpu_only else [cuda_bin, v1_bin]):
+    v2_bin = os.path.join(args.build, "knn_cuda_v2")
+    for b in [cpu_bin, omp_bin] + ([] if args.cpu_only else [cuda_bin, v1_bin, v2_bin]):
         if not os.path.exists(b):
             sys.exit(f"{b} not found: run `make` first")
 
@@ -162,6 +163,21 @@ def main():
                 if os.path.exists(gpu_out):
                     t.labels_equal(np.fromfile(gpu_out, dtype="<i4"), want, f"{tag} <<<{blocks},{threads}>>>: cuda v1 vs oracle")
 
+            # v2 (GEMM + top-k), both GEMMs, with chunks that do not divide n_query. Its rounding
+            # differs from the CPU, so --check tolerates near-ties (exit 0) but fails on real errors;
+            # the hand-checked cases have exact integer distances, so labels must match the oracle.
+            for gemm in ("own", "cublas"):
+                for chunk in (1, 7, 0):
+                    gpu_out = os.path.join(root, f"{c['name']}_k{k}_gpu_v2.bin")
+                    if os.path.exists(gpu_out):
+                        os.remove(gpu_out)
+                    r = run([v2_bin, "--data", d, "--k", str(k), "--gemm", gemm, "--chunk", str(chunk),
+                             "--reps", "1", "--no-csv", "--check", cpu_out, "--out-labels", gpu_out])
+                    t.check(r.returncode == 0, f"{tag} {gemm} chunk={chunk}: knn_cuda_v2 exits 0 (--check clean)",
+                            f"exit {r.returncode}: {r.stdout.strip()} {r.stderr.strip()}")
+                    if os.path.exists(gpu_out):
+                        t.labels_equal(np.fromfile(gpu_out, dtype="<i4"), want, f"{tag} {gemm} chunk={chunk}: cuda v2 vs oracle")
+
     # ---- CLI behaviour ------------------------------------------------------
     if first_dir:
         k, cpu_out, n_ref = first_k
@@ -169,7 +185,7 @@ def main():
         bad[0] += 1  # corrupt one label
         bad_path = os.path.join(root, "corrupted_labels.bin")
         bad.astype("<i4").tofile(bad_path)
-        for name, binary in [("knn_cpu", cpu_bin), ("knn_omp", omp_bin), ("knn_cuda_v0", cuda_bin), ("knn_cuda_v1", v1_bin)]:
+        for name, binary in [("knn_cpu", cpu_bin), ("knn_omp", omp_bin), ("knn_cuda_v0", cuda_bin), ("knn_cuda_v1", v1_bin), ("knn_cuda_v2", v2_bin)]:
             if args.cpu_only and name != "knn_cpu":
                 continue
             for badk in (0, n_ref + 1):
