@@ -74,7 +74,7 @@ notebooks/  original course notebook (reference only)
 ```
 
 ## Commands (keep this section up to date as they are created)
-- `make` / `make ARCH=sm_75` / `make test` / `make test-sklearn` / `make clean`
+- `make` / `make ARCH=sm_75` / `make cpu` (CPU targets only, what CI builds) / `make test` / `make test-sklearn` / `make clean`
   (`make test`: tiny hand-checked cases in `tests/cases.py` vs CPU, OpenMP, CUDA v0 and a NumPy oracle; `tests/run_tests.py --cpu-only` skips the GPU.
   `make test-sklearn`: 20k split vs scikit-learn brute force; needs `results/labels/cpu_*.bin`)
 - `build/knn_cpu --data data/20k_20k_s77 --k 3 --reps 3 --out-labels results/labels/cpu_20k_20k_s77_k3.bin`

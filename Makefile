@@ -16,8 +16,11 @@ LDLIBS   = -lm
 # Python for the tests: the project venv if it exists (needs numpy; check_sklearn also needs scikit-learn).
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 
-.PHONY: all test test-sklearn clean
+.PHONY: all cpu test test-sklearn clean
 all: $(BUILD)/hello $(BUILD)/knn_cpu $(BUILD)/knn_omp $(BUILD)/knn_cuda_v0 $(BUILD)/knn_cuda_v1 $(BUILD)/knn_cuda_v2
+
+# CPU-only targets (no CUDA needed): what CI builds and tests on a plain runner.
+cpu: $(BUILD)/knn_cpu $(BUILD)/knn_omp
 
 $(BUILD)/hello: src/hello.cu | $(BUILD)
 	$(NVCC) $(NVCCFLAGS) $< -o $@

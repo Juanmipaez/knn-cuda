@@ -76,8 +76,8 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 - [x] Accuracy vs k plot on the full data. Time for the best GPU variant vs best OpenMP (CPU only if feasible, else extrapolate clearly labelled). (Single-thread CPU was feasible: measured at k = 3, 610 s.)
 
 ## M10 — Polish and publish
-- [ ] README: hero plot, results table, "what I optimized and why", how to reproduce, hardware, credits, license (MIT).
-- [ ] GitHub Actions: build the CPU targets + run tests (CUDA: compile-only in an nvidia/cuda container if simple).
+- [x] README: hero plot, results table, "what I optimized and why", how to reproduce, hardware, credits, license (MIT).
+- [x] GitHub Actions: build the CPU targets + run tests (CUDA: compile-only in an nvidia/cuda container if simple). (`.github/workflows/ci.yml`; the CPU job's steps pass locally, the workflow itself has not run on GitHub yet.)
 - [ ] Repo description and topics (cuda, knn, gpu, openmp, hpc). Pin it.
 - [ ] Project page on juanmi-site (`/projects/knn-cuda`) with a short write-up.
 

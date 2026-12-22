@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  cpu:
+    name: CPU build + tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - run: make cpu
+      # Tiny hand-checked cases: NumPy oracle vs knn_cpu vs knn_omp (no GPU on the runner).
+      - run: python tests/run_tests.py --cpu-only
+
+  cuda-compile:
+    name: CUDA compile only
+    runs-on: ubuntu-latest
+    container: nvidia/cuda:12.8.1-devel-ubuntu24.04
+    steps:
+      - uses: actions/checkout@v4
+      # No GPU here: this only checks that every .cu file compiles and links for both targets.
+      - run: make all ARCH=sm_120
+      - run: make clean && make all ARCH=sm_75
