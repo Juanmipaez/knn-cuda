@@ -9,7 +9,7 @@ that say what worked and what did not.
 ![Full dataset, k = 3: total time per implementation](docs/img/full_time.png)
 
 On the full dataset (464,810 reference × 116,202 query plots, ≈ 54 billion distances), k = 3, on an RTX 5070 Laptop:
-**1.59 s** with cuBLAS-based CUDA, against 88.7 s for 24 OpenMP threads and 610 s for one thread (384× and 56×).
+**1.59 s** with cuBLAS-based CUDA, against 88.7 s for 24 OpenMP threads (56×) and 610 s for one thread (384×).
 Labels match the CPU reference exactly.
 
 ## Results
@@ -64,7 +64,7 @@ Accuracy on the full split is 93.43 % at k = 3 (best: 93.66 % at k = 1); with on
 
 1. **CPU reference and OpenMP.** One straightforward single-thread implementation defines the algorithm; the OpenMP
    version parallelizes the query loop and keeps the float operation order, so labels stay identical. 24 threads give
-   14.4× on 20k × 20k, with a knee at 8 threads. The baseline is the same algorithm on all cores, not hand-vectorized CPU
+   14.4× on 20k × 20k in the thread-scaling run (13.0× in the table above, a separate run), with a knee at 8 threads. The baseline is the same algorithm on all cores, not hand-vectorized CPU
    code, so it understates what a tuned CPU could do ([`docs/openmp.md`](docs/openmp.md)).
 2. **v0, naive CUDA.** One thread per query, everything in global memory. 29× over one CPU thread, and nearly
    independent of k ([`docs/results_v0.md`](docs/results_v0.md)).
