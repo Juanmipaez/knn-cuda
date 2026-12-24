@@ -16,6 +16,9 @@ Labels match the CPU reference exactly.
 
 Everything below comes from the CSVs in [`results/`](results/): warm-up run, then the median of 3 timed runs;
 GPU total = host→device + kernels + device→host (no `cudaMalloc`, no file I/O).
+The tables use one fixed configuration per variant (v0/v1 `<<<160,128>>>`; v2 query chunk 4096 on 20k, 2048 on the
+full split), not the best point of each sweep: the best launch config is up to ~25 % faster at k = 3 (v1 on 20k: 14.3 ms
+at `<<<640,128>>>`, see `results/sweep.csv` and the launch-config heatmap).
 
 ### 20k reference × 20k query (the course setup), total time in ms
 

@@ -77,7 +77,7 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 
 ## M10 — Polish and publish
 - [x] README: hero plot, results table, "what I optimized and why", how to reproduce, hardware, credits, license (MIT).
-- [x] GitHub Actions: build the CPU targets + run tests (CUDA: compile-only in an nvidia/cuda container if simple). (`.github/workflows/ci.yml`; the CPU job's steps pass locally, the workflow itself has not run on GitHub yet.)
+- [x] GitHub Actions: build the CPU targets + run tests (CUDA: compile-only in an nvidia/cuda container if simple). (`.github/workflows/ci.yml`; first run on GitHub passed on 2026-12-22.)
 - [ ] Repo description and topics (cuda, knn, gpu, openmp, hpc). Pin it.
 - [ ] Project page on juanmi-site (`/projects/knn-cuda`) with a short write-up.
 
