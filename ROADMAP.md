@@ -58,7 +58,7 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 ## M7 — CUDA v1: shared-memory tiling
 - [x] Reference points loaded cooperatively into shared memory in tiles; each thread still owns a query.
 - [x] Check coalescing (consider a feature-major layout); compare block sizes. (Tile load is one contiguous slab, so no transpose needed; block sizes swept in `results/sweep.csv`.)
-- [ ] Optional (`ncu` not installed here): profile v0 vs v1 with Nsight Compute (`ncu`) and note memory throughput.
+- [ ] ~~Optional: profile v0 vs v1 with Nsight Compute (`ncu`) and note memory throughput.~~ (Dropped: `ncu` not installed here.)
 
 **Done when:** v1 matches the CPU exactly, and its speedup over v0 is measured and explained.
 
@@ -78,7 +78,7 @@ Each milestone ends with: summary of changes + proposed commit message(s), then 
 ## M10 — Polish and publish
 - [x] README: hero plot, results table, "what I optimized and why", how to reproduce, hardware, credits, license (MIT).
 - [x] GitHub Actions: build the CPU targets + run tests (CUDA: compile-only in an nvidia/cuda container if simple). (`.github/workflows/ci.yml`; first run on GitHub passed on 2026-12-22.)
-- [ ] Repo description and topics (cuda, knn, gpu, openmp, hpc). Pin it.
+- [x] Repo description and topics (cuda, knn, gpu, openmp, hpc). Pin it.
 - [ ] Project page on juanmi-site (`/projects/knn-cuda`) with a short write-up.
 
 ---
