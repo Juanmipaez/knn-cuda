@@ -117,8 +117,7 @@ majority vote among the k nearest, ties go to the smallest label. Data format: [
 ## Credits and license
 
 Started as a course project (Computación Paralela, UNAL, 2026-2) with Rusbel Jaramillo and Juan Camilo Marín; the
-original notebook is kept in [`notebooks/`](notebooks/) for reference. This repository is Juanmi's independent rewrite
-and extension: all code here was written from scratch.
+original notebook is kept in [`notebooks/`](notebooks/) for reference. This repository is Juanmi's independent rewrite and extension; no code was copied from the course notebook. I built it with Claude Code as a coding assistant: I wrote the plan and specification (CLAUDE.md, ROADMAP.md), set the correctness and benchmarking rules, and reviewed, tested and committed every change.
 
 Dataset: Blackard, J. (1998), *Covertype*, UCI Machine Learning Repository.
 
